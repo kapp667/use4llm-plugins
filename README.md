@@ -1,5 +1,7 @@
 # use4llm-plugins, branch `TLA+`: deriving TLA+ specs from USE models
 
+This repository is frozen. Its code now lives in [`plugins/`](https://github.com/kapp667/use4llm/tree/TLA%2B/plugins) of [kapp667/use4llm](https://github.com/kapp667/use4llm), on branch `TLA+`. Open new issues and pull requests there. The branches, tags, releases and pull requests of this repository stay as they are.
+
 This branch holds a prototype that generates a TLA+ specification from a [USE](https://github.com/useocl/use) model. The `develop` branch keeps the README of the plugins fork.
 
 ## The hypothesis
