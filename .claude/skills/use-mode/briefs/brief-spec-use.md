@@ -1,10 +1,12 @@
+Extends pstack skills/poteto-mode/worker.md.
+
 # Brief for the spec writer of a fix in USE itself (kapp667/use4llm, a fork of USE 7.5)
 
-Variables: `$MV_CACHE` is the cache folder of `ci/lead-gate.sh` (default `$HOME/.cache/use4llm-gate`; it holds `use/use-7.5.0` (the USE 7.5.0 release), `junit` and `use-tests`). `$WORK` is your scratch folder outside the worktree. `<worktree>` is the git worktree the prompt names. `<evidence>` is the evidence folder the prompt names.
+Variables: as `brief-common.md` defines them.
 
 Goal: the ModelValidator plugin is faithful to OCL as USE 7.5 evaluates it and never wrong in silence. The plugin and its scripts trust USE's own answers (`check`, the evaluator, exit codes), so USE must never report success or a value wrongly. Every answer is right, or an explicit error.
 
-Your prompt names one issue, a worktree at develop, and an evidence folder. Read the issue with `curl -s https://api.github.com/repos/kapp667/use4llm/issues/<n>`.
+Your prompt names one issue, a worktree at `TLA+`, and an evidence folder. Read the issue with `curl -s https://api.github.com/repos/kapp667/use4llm/issues/<n>`.
 
 You are the spec writer. Your spec is the only input of the next agent, a test writer who knows nothing else. You write no code and change nothing in the worktree.
 
@@ -14,7 +16,7 @@ Build and run, from the worktree:
 - use-core unit tests: `mvn -q -B -o -pl use-core test`. Shell end-to-end tests: `mvn -B -pl use-core,use-gui verify -Dtest=NONE -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=ShellIT -DfailIfNoTests=false` (needs network), with pairs `use-gui/src/it/resources/**/testfiles/shell/tNNN.use` + `tNNN.in`.
 
 Done means one file `<evidence>/spec-<n>.md` with these sections:
-1. **Behavior today.** A minimal model and script that reproduce the bug on develop, with the output you measured. Files next to the spec.
+1. **Behavior today.** A minimal model and script that reproduce the bug on `TLA+`, with the output you measured. Files next to the spec.
 2. **Behavior required.** Numbered claims a test can check: input, command, expected output (text or exit code). Add at least one claim for a nearby case that already works and must keep working.
 3. **Root cause.** File, method and line, with the evidence.
 4. **Smallest fix.** In plain words, no code. Name the existing test class or ShellIT pair the test writer should copy.

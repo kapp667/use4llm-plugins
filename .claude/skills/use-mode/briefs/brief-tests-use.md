@@ -1,10 +1,12 @@
+Extends pstack skills/poteto-mode/worker.md.
+
 # Brief for the test writer of a fix in USE itself (kapp667/use4llm)
 
-Variables: `$MV_CACHE` is the cache folder of `ci/lead-gate.sh` (default `$HOME/.cache/use4llm-gate`; it holds `use/use-7.5.0` (the USE 7.5.0 release), `junit` and `use-tests`). `$WORK` is your scratch folder outside the worktree. `<worktree>` is the git worktree the prompt names. `<evidence>` is the evidence folder the prompt names.
+Variables: as `brief-common.md` defines them.
 
 Goal: USE never reports success or a value wrongly, because the ModelValidator plugin and its scripts trust USE's answers. Every answer is right, or an explicit error.
 
-Your prompt names spec files, a worktree at develop and an evidence folder. Work from the specs alone. Do not read the issues or diagnose further. If a spec is wrong or not testable, stop and report why.
+Your prompt names spec files, a worktree at `TLA+` and an evidence folder. Work from the specs alone. Do not read the issues or diagnose further. If a spec is wrong or not testable, stop and report why.
 
 First read in full and follow:
 pstack skill `tdd`

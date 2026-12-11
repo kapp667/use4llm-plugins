@@ -35,6 +35,16 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: ci/hygiene.sh "origin/${BASE_REF}..HEAD"
 
+      # Each use-mode file names the pstack files it extends, and the check fails on a broken copy.
+      - name: Check the pstack files use-mode extends
+        run: |
+          python3 ci/pstack-extends.py
+          bash ci/test-pstack-extends.sh
+
+      # pstack-acts.py lets each act through after its leaf is read and refuses it before.
+      - name: Check the pstack-acts hook
+        run: bash .claude/hooks/test-pstack-acts.sh
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
